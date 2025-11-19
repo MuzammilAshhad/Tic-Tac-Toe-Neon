@@ -5,10 +5,10 @@ class SocketClient {
   static final SocketClient _instance = SocketClient._internal();
 
   SocketClient._internal() {
-    const server = 'Your-back-end-server';
-    socket = io(server, <String, dynamic> {
+    const server = 'http://10.0.2.2:3000';
+    socket = io(server, <String, dynamic>{
       'transports': ['websocket'],
-      'autoConnect': false
+      'autoConnect': true,
     });
 
     socket?.connect();
